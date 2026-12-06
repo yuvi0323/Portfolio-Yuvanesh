@@ -241,22 +241,6 @@ function setupLightbox() {
   });
 }
 
-function setupContact() {
-  const form = document.querySelector('#contact-form');
-  if (!form) return;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = data.get('name').trim();
-    const email = data.get('email').trim();
-    const message = data.get('message').trim();
-    const body = `${message}\r\n\r\n${name}\r\n${email}`;
-    location.href = form.getAttribute('action') + '?subject=' +
-      encodeURIComponent('Portfolio enquiry from ' + name.replace(/[\r\n]/g, ' ')) +
-      '&body=' + encodeURIComponent(body);
-  });
-}
-
 function setupReveal() {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
@@ -274,6 +258,4 @@ setupMenu();
 renderProjects();
 renderCaseStudy();
 setupLightbox();
-setupContact();
 setupReveal();
-document.querySelector('#year').textContent = new Date().getFullYear();

@@ -132,15 +132,6 @@ caption { text-align: left; padding: 0 0 .5rem; color: var(--muted); font: .81re
 th, td { padding: .55rem .65rem; border: 1px solid var(--border); text-align: left; vertical-align: top; }
 address { display: grid; justify-items: start; gap: .45rem; margin-top: 1.3rem; font-style: normal; overflow-wrap: anywhere; }
 address a { font-weight: 650; }
-.portfolio-download { margin-top: 1rem; }
-.form-note { color: var(--muted); font-size: .9rem; }
-#contact-form { display: grid; gap: .5rem; }
-#contact-form label { font-weight: 650; }
-#contact-form :is(input, textarea) { width: 100%; margin: 0 0 .35rem; padding: .6rem .75rem; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-#contact-form textarea { resize: vertical; }
-#contact-form button { justify-self: start; }
-blockquote { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.25rem; color: var(--muted); }
-blockquote cite { font-style: normal; }
 .footer { min-height: 5rem; padding-block: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1.2rem; color: var(--muted); font-size: .92rem; }
 .footer div { display: flex; gap: 1rem; }
 .case-page { padding-block: clamp(2.5rem, 6vw, 5rem); }
