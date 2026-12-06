@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# After deployment, add the absolute Sitemap URL for the published site.

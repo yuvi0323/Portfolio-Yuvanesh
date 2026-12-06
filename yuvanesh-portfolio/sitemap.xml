@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://portfolio.example/ with the deployed base URL, including any repository path. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://portfolio.example/</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=wire-straightener</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=pulser-receiver</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=wear-debris-housing</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=vibration-enclosure</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=inert-gas-probe</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=lam-integration</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=vedanta-installation</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=magnetic-clamp</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=vtol-tilt</loc></url>
+  <url><loc>https://portfolio.example/project.html?id=animal-feeder</loc></url>
+</urlset>
