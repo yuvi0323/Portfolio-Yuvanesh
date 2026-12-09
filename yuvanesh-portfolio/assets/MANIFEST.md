@@ -5,5 +5,5 @@ portrait.webp – your portrait (use in hero + About)
 05 inert-gas-probe render + parts-breakdown | 06 lam-system-integration-render | 07 vedanta-general-arrangement
 08 magnetic-clamp-render | 09 vtol-tilt-mechanism-render | 10 animal-feeder render + exploded-view
 doc-* = drawings & release control (3) | fea-* = Y-fork study (drawing, deformation, stress)
-Web-ready .webp (max 1800px) in this folder; untouched originals in /originals.
+Web-ready .webp (max 1800px, quality 95) in this folder; untouched originals in /originals.
 Not in the deck as separate images: a standalone Wire Straightener/Magnetic Clamp photo, Vedanta site photos.
