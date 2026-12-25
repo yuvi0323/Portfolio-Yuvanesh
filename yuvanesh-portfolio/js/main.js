@@ -82,15 +82,10 @@ function renderProjects() {
   ).join('');
 
   grid.innerHTML = projects.map((project, index) => {
-    const pdfCard = Boolean(project.pdf);
-    const href = pdfCard ? project.pdf : projectUrl(project.id);
-    const target = pdfCard ? ' target="_blank" rel="noopener"' : '';
-    const media = pdfCard
-      ? '<div class="card-media document-preview" aria-hidden="true"><span>PDF</span><strong>OPEN CASE STUDY</strong></div>'
-      : `<div class="card-media"><img src="${assetUrl(project.images[0][0])}" alt="${escapeHtml(project.images[0][1])}" loading="lazy" decoding="async"></div>`;
+    const [file, alt] = project.images[0];
     return `<article class="card" data-category="${escapeHtml(project.filter)}">
-      <a href="${escapeHtml(href)}"${target}>
-        ${media}
+      <a href="${projectUrl(project.id)}">
+        <div class="card-media"><img src="${assetUrl(file)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></div>
         <div class="card-text"><span class="card-index">${projectNumber(index)} / ${escapeHtml(project.category.toUpperCase())}</span><h3>${escapeHtml(project.name)}</h3></div>
       </a>
     </article>`;
@@ -126,16 +121,15 @@ function renderCaseStudy() {
   const article = document.querySelector('#case-study');
   if (!article) return;
   const id = new URLSearchParams(location.search).get('id');
-  const caseStudies = projects.filter(project => !project.pdf);
-  const index = caseStudies.findIndex(project => project.id === id);
+  const index = projects.findIndex(project => project.id === id);
   if (index < 0) {
     article.innerHTML = '<h1>Project unavailable</h1><p class="case-summary">Choose a case study from the project grid.</p><a class="button secondary" href="index.html#projects">All projects</a>';
     return;
   }
 
-  const project = caseStudies[index];
-  const previous = caseStudies[index - 1];
-  const next = caseStudies[index + 1];
+  const project = projects[index];
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
   const title = project.name + ' | Yuvanesh Naveen KS';
   document.title = title;
   document.querySelector('meta[name="description"]').content = project.summary;
@@ -144,9 +138,14 @@ function renderCaseStudy() {
   const details = [
     ['Environment', project.organization + ' · ' + project.dates],
     ['Type', project.type],
+    ...(project.platform ? [['CAD platform', project.platform]] : []),
     ...(project.supervisor ? [['Supervisor', project.supervisor]] : []),
     ['Role', project.role]
   ];
+  const bomHeaders = project.bomHeaders || ['Item', 'Part', 'Qty'];
+  const bomRows = project.bomHeaders
+    ? project.bom
+    : project.bom?.map(([part, quantity], offset) => [String(offset + 1), part, String(quantity)]);
   const sections = [
     ['About the product', project.product],
     ['How it’s built', project.build],
@@ -159,6 +158,9 @@ function renderCaseStudy() {
     <p class="eyebrow"><span class="line"></span> PROJECT ${projectNumber(index)} · ${escapeHtml(project.category.toUpperCase())}</p>
     <h1>${escapeHtml(project.name)}</h1>
     <p class="case-summary">${escapeHtml(project.summary)}</p>
+    ${project.metrics ? `<dl class="case-facts">${project.metrics.map(([label, value]) =>
+      `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`
+    ).join('')}</dl>` : ''}
     <div data-gallery="project">
       <div class="case-layout">
         ${figureMarkup(project.images[0], 0, project.name, true)}
@@ -176,11 +178,13 @@ function renderCaseStudy() {
     <section class="case-tools"><h2>Made with</h2><ul class="chips">${project.tools.map(tool =>
       `<li>${escapeHtml(tool)}</li>`
     ).join('')}</ul></section>
-    ${project.bom ? `<section class="case-bom"><h2>Bill of materials</h2>
-      <table aria-label="Inert gas temperature probe bill of materials"><thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Qty</th></tr></thead><tbody>
-      ${project.bom.map(([part, quantity], offset) =>
-        `<tr><th scope="row">${offset + 1}</th><td>${escapeHtml(part)}</td><td>${quantity}</td></tr>`
-      ).join('')}</tbody></table></section>` : ''}
+    ${project.bom ? `<section class="case-bom${project.bomHeaders ? ' case-bom-detailed' : ''}"><h2>${escapeHtml(project.bomTitle || 'Bill of materials')}</h2>
+      <div class="table-scroll"><table aria-label="${escapeHtml(project.name)} bill of materials"><thead><tr>${bomHeaders.map(header =>
+        `<th scope="col">${escapeHtml(header)}</th>`
+      ).join('')}</tr></thead><tbody>
+      ${bomRows.map(([label, ...cells]) =>
+        `<tr><th scope="row">${escapeHtml(label)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+      ).join('')}</tbody></table></div></section>` : ''}
     ${project.source ? `<section class="case-tools"><h2>Research reference</h2><p><a href="${escapeHtml(project.source[1])}" target="_blank" rel="noopener">${escapeHtml(project.source[0])}</a></p></section>` : ''}
     <nav class="case-links" aria-label="Project navigation">
       <a href="${previous ? projectUrl(previous.id) : 'index.html#projects'}">${previous ? 'Previous · ' + escapeHtml(previous.name) : 'All projects'}</a>

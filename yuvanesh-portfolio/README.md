@@ -13,7 +13,6 @@ js/projects.js
 assets/
   portrait.webp
   portfolio.pdf
-  V3_Final_TMJ_Case_Study.pdf
   originals/
   MANIFEST.md
 robots.txt
@@ -22,7 +21,7 @@ sitemap.xml
 
 ## Editing projects
 
-Edit `js/projects.js`. The list order controls numbering and previous/next navigation. Each entry has a unique ID, category, filter group, metadata, case-study text and one or more images. For each image, pair the WebP filename stem with descriptive alternative text. The first image becomes the card and case-study cover. A PDF-only card can set `pdf` to its path under `assets/`; it links directly to the document and is excluded from case-study navigation. Keep images under `assets/` and put any untouched versions under `assets/originals/`. Add or remove that project’s URL in `sitemap.xml` when changing the list.
+Edit `js/projects.js`. The list order controls numbering and previous/next navigation. Each entry has a unique ID, category, filter group, metadata, case-study text and one or more images. For each image, pair the WebP filename stem with descriptive alternative text. The first image becomes the card and case-study cover. Keep images under `assets/` and put any untouched versions under `assets/originals/`. Add or remove that project’s URL in `sitemap.xml` when changing the list.
 
 ## Image mapping
 
@@ -39,6 +38,7 @@ Edit `js/projects.js`. The list order controls numbering and previous/next navig
 | 08 Magnetic Clamp | `08-magnetic-clamp-render` |
 | 09 VTOL Tilt Mechanism | `09-vtol-tilt-mechanism-render` |
 | 10 Animal Feeder | `10-animal-feeder-render`, `10-animal-feeder-exploded-view` |
+| 11 TMJ Demonstration Board | `11-tmj-demonstration-board-render`, `11-tmj-plan-view`, `11-tmj-joint-detail` |
 | Drawings | `doc-cross-section-with-bom`, `doc-sheet-metal-flat-pattern`, `doc-released-assembly-drawing` |
 | Y-fork FEA | `fea-yfork-drawing`, `fea-total-deformation`, `fea-equivalent-stress` |
 

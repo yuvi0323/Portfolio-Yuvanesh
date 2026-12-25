@@ -146,7 +146,37 @@ const projects = [
     images: [['10-animal-feeder-render', 'CAD render of the animal feeder'], ['10-animal-feeder-exploded-view', 'Exploded view of the feeder enclosure and dispensing mechanism']]
   },
   {
-    id: 'tmj-case-study', name: 'TMJ Case Study', category: 'PDF case study', filter: 'Case studies',
-    pdf: 'assets/V3_Final_TMJ_Case_Study.pdf'
+    id: 'tmj-case-study', name: 'TMJ & Occlusion Demonstration Board', category: 'Mechanism design', filter: 'Mechanisms',
+    organization: 'Mechanical CAD & Prototyping', dates: 'V3 Final',
+    type: 'Anatomical mechanism · FDM assembly',
+    platform: 'Autodesk Fusion 360 · 920-step parametric timeline',
+    role: 'Parametric modeling, linkage kinematics, print-split engineering, and assembly BOM',
+    summary: 'A split-board anatomical linkage and magnetic dental-insert system that demonstrates normal, anterior, and posterior temporomandibular joint mechanics.',
+    product: 'This tabletop model visualizes how mandibular occlusion states affect temporomandibular joint (TMJ) kinematics. A fixed upper fossa plate and an articulated lower jaw sit on a 304.8 × 228.6 mm presentation board. Three interchangeable inserts—N (Normal), A (Anterior), and P (Posterior)—snap into the active jaw pocket using embedded 6 mm magnets and a removable selector key. The unused inserts park in recessed outlines on the board.',
+    build: 'The 304.8 mm board exceeds a standard 250 mm FDM print envelope, so the base is split at x = 143.5 mm into left and right sections. Two 24 mm butterfly splice keys align the seam, with 0.8 mm steel-sheet reinforcement behind it. A multi-pin linkage couples the articulating mandible to a 52.5 mm clear polycarbonate disc track, a 1.4 mm gold carrier, a 1.52 mm jaw guide, and a 26 mm angled red marker.',
+    change: 'Across the 920-step parametric timeline, the centre link became a concealed sliding tongue-and-sleeve joint with 8.0 mm travel and 0.25 mm axial clearance to eliminate binding through full jaw articulation. Pin journals gained 4.2 mm flush crowns and top-entry assembly. The disc grew 5% to 52.5 mm with integral standoffs, while insert profiles gained 0.275 mm normal clearance and 0.7 mm tip and valley radii for repeatable magnetic seating.',
+    users: 'Designed as a tactile teaching aid for dental educators, prosthodontists, and physical-therapy demonstrators to show how occlusal shifts relate to condylar translation and articular-disc movement. Auxiliary occlusal splints pair with the A and P inserts to demonstrate splinted and unsplinted jaw posture.',
+    next: 'For a subsequent revision, standardize pivot hardware around off-the-shelf M2 low-profile shoulder screws with brass heat-set inserts instead of printed pin shafts. Add laser-etched or dual-extruded contrast to the N/A/P designations for better legibility under clinic lighting.',
+    tools: ['Autodesk Fusion 360', 'Parametric CAD', 'FDM 3D printing', 'Linkage kinematics', 'Magnetic retention', 'Multi-body assembly'],
+    metrics: [['Board envelope', '304.8 × 228.6 mm'], ['Printer bed limit', '≤ 250 mm split'], ['Active components', '46 components'], ['Clear disc diameter', '52.5 mm']],
+    images: [
+      ['11-tmj-demonstration-board-render', 'Isometric CAD assembly of the split demonstration board with the A insert active'],
+      ['11-tmj-plan-view', 'Plan view showing the parked N and P inserts, active A insert, and board seam'],
+      ['11-tmj-joint-detail', 'Joint detail showing the clear disc track, carrier, marker, and linkage pins']
+    ],
+    bomTitle: 'Key assembly components',
+    bomHeaders: ['Component', 'Part / body name', 'Dimensions (mm)', 'Function & notes'],
+    bom: [
+      ['Base board (L / R)', 'base_board_left / right', '143.5 & 161.3 × 228.6 × 4.2', 'Split for a ≤ 250 mm FDM bed; 0.3 mm slide gap'],
+      ['Splice keys (×2)', 'seam_key_1, seam_key_2', '24.0 × 10.0 × 1.6', 'Butterfly dovetail keys align the board seam'],
+      ['Upper fossa plate', 'upper_fossa_plate', '211.8 × 65.9 × 3.6', 'Fixed cranial/fossa profile with four embedded magnet pockets'],
+      ['Lower jaw', 'Lower_Jaw', '147.2 × 109.5 × 3.2', 'Articulated mandible with 0.275 mm insert-pocket clearance'],
+      ['Dental inserts (N, A, P)', 'insert_N, insert_A, insert_P', '~74.5 × 53–63 × 3.6', 'Interchangeable occlusion states with 0.4 mm magnet caps'],
+      ['Auxiliary splints', 'strip_A, strip_P', '64.0 / 69.1 × 29.3 × 3.2–3.6', 'Mating occlusal strips with 0.8 mm / 2.0 mm end trims'],
+      ['Clear disc track', 'Clear track with standoffs', 'Ø 52.5 × 5.65', 'Transparent polycarbonate disc and 11.8 mm relief slot'],
+      ['Gold carrier & guide', 'Gold carrier / Jaw guide', '14.4 × 10.4 × 1.4 / 1.52', 'Articular meniscus carrier and guided condylar follower'],
+      ['Linkage & pins (×6+)', 'pin_front/mid/rear, link_rear', 'Ø 5.44 × 14.1–14.4', 'Reinforced top-entry pins, C-clip washers, and rear guide'],
+      ['Chin stop & selector', '27 mm chin stop, selector_key', '22.0 × 6.5 × 3.2 / 3.4 × 3.4', 'Bonded travel stop and removable insert selector key']
+    ]
   }
 ];
