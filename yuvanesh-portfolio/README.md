@@ -13,6 +13,7 @@ js/projects.js
 assets/
   portrait.webp
   portfolio.pdf
+  V3_Final_TMJ_Case_Study.pdf
   originals/
   MANIFEST.md
 robots.txt
@@ -21,7 +22,7 @@ sitemap.xml
 
 ## Editing projects
 
-Edit `js/projects.js`. The list order controls numbering and previous/next navigation. Each entry has a unique ID, category, filter group, metadata, case-study text and one or more images. For each image, pair the WebP filename stem with descriptive alternative text. The first image becomes the card and case-study cover. Keep images under `assets/` and put any untouched versions under `assets/originals/`. Add or remove that project’s URL in `sitemap.xml` when changing the list.
+Edit `js/projects.js`. The list order controls numbering and previous/next navigation. Each entry has a unique ID, category, filter group, metadata, case-study text and one or more images. For each image, pair the WebP filename stem with descriptive alternative text. The first image becomes the card and case-study cover. A PDF-only card can set `pdf` to its path under `assets/`; it links directly to the document and is excluded from case-study navigation. Keep images under `assets/` and put any untouched versions under `assets/originals/`. Add or remove that project’s URL in `sitemap.xml` when changing the list.
 
 ## Image mapping
 

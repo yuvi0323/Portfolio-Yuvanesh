@@ -116,6 +116,8 @@ figcaption { color: var(--muted); letter-spacing: .025em; padding-top: .65rem; }
 .card-media { aspect-ratio: 1.48; border-bottom: 1px solid var(--border); }
 .card-media img, .figures img, .case-hero img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .card a:hover img, .figures a:hover img, .case-hero a:hover img { transform: scale(1.045); }
+.document-preview { display: grid; place-content: center; gap: .55rem; color: var(--muted); text-align: center; font: 600 .78rem/1.45 var(--mono); letter-spacing: .075em; }
+.document-preview span { color: var(--accent); font-size: 2rem; }
 .card-text { padding: 1.15rem; }
 .card-index { display: block; margin-bottom: .5rem; color: var(--accent); }
 .card h3 { font-size: clamp(1.2rem, 2.1vw, 1.6rem); }

@@ -144,5 +144,9 @@ const projects = [
     next: 'Run an earlier farm trial with real feed to tune the rod and flow gate before finalising the sheet metal.',
     tools: ['3D CAD'],
     images: [['10-animal-feeder-render', 'CAD render of the animal feeder'], ['10-animal-feeder-exploded-view', 'Exploded view of the feeder enclosure and dispensing mechanism']]
+  },
+  {
+    id: 'tmj-case-study', name: 'TMJ Case Study', category: 'PDF case study', filter: 'Case studies',
+    pdf: 'assets/V3_Final_TMJ_Case_Study.pdf'
   }
 ];

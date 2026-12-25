@@ -82,10 +82,15 @@ function renderProjects() {
   ).join('');
 
   grid.innerHTML = projects.map((project, index) => {
-    const [file, alt] = project.images[0];
+    const pdfCard = Boolean(project.pdf);
+    const href = pdfCard ? project.pdf : projectUrl(project.id);
+    const target = pdfCard ? ' target="_blank" rel="noopener"' : '';
+    const media = pdfCard
+      ? '<div class="card-media document-preview" aria-hidden="true"><span>PDF</span><strong>OPEN CASE STUDY</strong></div>'
+      : `<div class="card-media"><img src="${assetUrl(project.images[0][0])}" alt="${escapeHtml(project.images[0][1])}" loading="lazy" decoding="async"></div>`;
     return `<article class="card" data-category="${escapeHtml(project.filter)}">
-      <a href="${projectUrl(project.id)}">
-        <div class="card-media"><img src="${assetUrl(file)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></div>
+      <a href="${escapeHtml(href)}"${target}>
+        ${media}
         <div class="card-text"><span class="card-index">${projectNumber(index)} / ${escapeHtml(project.category.toUpperCase())}</span><h3>${escapeHtml(project.name)}</h3></div>
       </a>
     </article>`;
@@ -121,15 +126,16 @@ function renderCaseStudy() {
   const article = document.querySelector('#case-study');
   if (!article) return;
   const id = new URLSearchParams(location.search).get('id');
-  const index = projects.findIndex(project => project.id === id);
+  const caseStudies = projects.filter(project => !project.pdf);
+  const index = caseStudies.findIndex(project => project.id === id);
   if (index < 0) {
     article.innerHTML = '<h1>Project unavailable</h1><p class="case-summary">Choose a case study from the project grid.</p><a class="button secondary" href="index.html#projects">All projects</a>';
     return;
   }
 
-  const project = projects[index];
-  const previous = projects[index - 1];
-  const next = projects[index + 1];
+  const project = caseStudies[index];
+  const previous = caseStudies[index - 1];
+  const next = caseStudies[index + 1];
   const title = project.name + ' | Yuvanesh Naveen KS';
   document.title = title;
   document.querySelector('meta[name="description"]').content = project.summary;
