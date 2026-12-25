@@ -38,7 +38,7 @@ Edit `js/projects.js`. The list order controls numbering and previous/next navig
 | 08 Magnetic Clamp | `08-magnetic-clamp-render` |
 | 09 VTOL Tilt Mechanism | `09-vtol-tilt-mechanism-render` |
 | 10 Animal Feeder | `10-animal-feeder-render`, `10-animal-feeder-exploded-view` |
-| 11 TMJ Demonstration Board | `11-tmj-demonstration-board-render`, `11-tmj-plan-view`, `11-tmj-joint-detail` |
+| 11 TMJ Demonstration Board | `11-tmj-demonstration-board-render`, `11-tmj-plan-view` |
 | Drawings | `doc-cross-section-with-bom`, `doc-sheet-metal-flat-pattern`, `doc-released-assembly-drawing` |
 | Y-fork FEA | `fea-yfork-drawing`, `fea-total-deformation`, `fea-equivalent-stress` |
 
